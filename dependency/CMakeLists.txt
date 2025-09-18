@@ -1,0 +1,38 @@
+# =============================================================================
+# Dependency Management
+# =============================================================================
+
+string(TOUPPER ${CMAKE_PROJECT_NAME} PROJECT_NAME_PREFIX)
+string(REPLACE "-" "_" PROJECT_NAME_PREFIX ${PROJECT_NAME_PREFIX})
+
+# =============================================================================
+# Add Dependencies
+# =============================================================================
+
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/externals/CMakeLists.txt)
+  add_subdirectory(externals)
+  set(HAS_EXTERNALS TRUE)
+else()
+  set(HAS_EXTERNALS FALSE)
+endif()
+
+# =============================================================================
+# Configuration Summary
+# =============================================================================
+message(STATUS "")
+message(STATUS "-----------------------------------------------------------------------------")
+message(STATUS "Dependency Configuration for ${CMAKE_PROJECT_NAME}")
+message(STATUS "")
+message(STATUS "Dependency Modules")
+message(STATUS "  External: ${HAS_EXTERNALS}")
+
+if(HAS_EXTERNALS)
+  message(STATUS "")
+  message(STATUS "Paths")
+  if(HAS_EXTERNALS)
+    message(STATUS "  Externals: ${CMAKE_CURRENT_SOURCE_DIR}/externals")
+  endif()
+endif()
+
+message(STATUS "-----------------------------------------------------------------------------")
+message(STATUS "")
